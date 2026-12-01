@@ -22,7 +22,6 @@ from text import TextGroup
 from sprites import LifeSprites
 from sprites import MazeSprites
 from mazedata import MazeData
-from name_screen import ask_name
 
 class GameController(object):
     def __init__(self):
@@ -279,28 +278,11 @@ class GameController(object):
             y = SCREENHEIGHT - self.fruitCaptured[i].get_height()
             self.screen.blit(self.fruitCaptured[i], (x, y))
 
-        name = getattr(self, "playerName", "")
-        if name:
-            if not hasattr(self, "nameFont"):
-                self.nameFont = pygame.font.Font("PressStart2P-Regular.ttf", 10)
-            label = self.nameFont.render(name, True, WHITE)
-            self.screen.blit(label, (SCREENWIDTH // 2 - label.get_width() // 2, SCREENHEIGHT - 16))
-
         pygame.display.update()
 
 
-import asyncio
-
-async def main():
+if __name__ == "__main__":
     game = GameController()
-    game.playerName = await ask_name(game.screen)
-    pygame.display.set_caption("Pacman Game - " + game.playerName)
     game.startGame()
     while True:
         game.update()
-        await asyncio.sleep(0)  # browser (pygbag) ke liye zaroori
-
-asyncio.run(main())
-
-
-
