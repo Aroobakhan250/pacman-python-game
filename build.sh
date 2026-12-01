@@ -1,6 +1,8 @@
 #!/bin/bash
 # Vercel build: pygame game ko pygbag se browser (WebAssembly) build mein convert karta hay
 set -e
+python3 -m venv .venv
+. .venv/bin/activate
 pip install pygbag
 rm -rf game public
 mkdir game
